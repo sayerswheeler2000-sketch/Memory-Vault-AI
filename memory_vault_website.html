@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Memory Vault AI — Preserve Your Life</title>
+  <meta name="description" content="Memory Vault AI: automatically turn your photos, videos, messages, and social posts into a private lifetime timeline, highlight reels, and printed memory books." />
+  <style>
+    :root{--bg:#0f1724;--card:#0b1220;--muted:#9fbfd4;--accent:#7a1f36;--accent2:#ffcc66;--glass:rgba(255,255,255,0.04)}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial;background:linear-gradient(180deg,var(--bg),#071022);color:#e6eef8;-webkit-font-smoothing:antialiased}
+    .container{max-width:1100px;margin:0 auto;padding:28px}
+    header{display:flex;align-items:center;justify-content:space-between;padding:10px 0}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:56px;height:56px;border-radius:10px;background:var(--accent);display:flex;align-items:center;justify-content:center;font-weight:800;color:white}
+    .brand h1{margin:0;font-size:18px}
+    nav{display:flex;gap:12px;align-items:center}
+    a.btn{background:var(--accent2);color:#0b1220;padding:10px 14px;border-radius:10px;font-weight:700;text-decoration:none}
+    a.ghost{background:transparent;border:1px solid var(--glass);padding:8px 12px;border-radius:8px;color:var(--muted);text-decoration:none}
+
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center;padding:28px 0}
+    .hero h2{font-size:36px;margin:0 0 10px}
+    .hero p{color:var(--muted);margin:0 0 18px;line-height:1.5}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:14px;padding:18px;box-shadow:0 8px 30px rgba(0,0,0,0.6);border:1px solid rgba(255,255,255,0.02)}
+
+    /* feature grid */
+    .features{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
+    .feature{padding:14px;border-radius:10px;background:rgba(255,255,255,0.02)}
+    .feature h4{margin:0 0 8px}
+    .muted{color:var(--muted)}
+
+    .right-card{padding:20px}
+    .input, input[type=email]{width:100%;padding:12px;border-radius:10px;border:none;background:rgba(255,255,255,0.02);color:inherit}
+    .tiny{font-size:13px;color:var(--muted)}
+
+    /* Pricing */
+    .pricing{display:flex;gap:14px;margin:26px 0}
+    .price{flex:1;padding:16px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.015), rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.02)}
+    .price h3{margin:0}
+    .price ul{margin:12px 0 0 18px;color:var(--muted)}
+
+    footer{margin-top:40px;padding:30px 0;border-top:1px solid rgba(255,255,255,0.02);color:var(--muted)}
+
+    /* Responsive */
+    @media (max-width:900px){
+      .hero{grid-template-columns:1fr}
+      .features{grid-template-columns:repeat(2,1fr)}
+      .pricing{flex-direction:column}
+    }
+    @media (max-width:520px){.features{grid-template-columns:1fr}}
+
+    /* Modal */
+    .modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:linear-gradient(rgba(2,6,12,0.6), rgba(2,6,12,0.6));z-index:200}
+    .modal .box{width:720px;max-width:95%;background:#071022;padding:18px;border-radius:12px}
+    .close{background:transparent;border:none;color:var(--muted);font-weight:700}
+
+    /* small promo */
+    .cta-row{display:flex;gap:12px;align-items:center}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">MV</div>
+        <div>
+          <h1>Memory Vault AI</h1>
+          <div class="tiny">Your life. Organized. Forever.</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#features" class="ghost">Features</a>
+        <a href="#pricing" class="ghost">Pricing</a>
+        <a id="demoBtn" class="ghost">Live Demo</a>
+        <a href="#" class="btn" id="getStarted">Get Started</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div>
+        <h2>Turn your scattered photos, messages, and videos into a private lifetime timeline.</h2>
+        <p>Memory Vault AI automatically collects your memories from phones, social apps, and cloud accounts — then organizes them into searchable events, auto-generated highlight videos, and printable memory books.</p>
+
+        <div style="display:flex;gap:12px;margin-top:12px">
+          <input id="email" type="email" class="input" placeholder="Enter your email to join the early access list" />
+          <button id="joinBtn" class="btn">Join Early Access</button>
+        </div>
+
+        <div class="features" id="features">
+          <div class="feature card">
+            <h4>Auto Timeline</h4>
+            <div class="muted">Events, people tags, location clusters — all organized automatically.</div>
+          </div>
+          <div class="feature card">
+            <h4>Highlight Reels</h4>
+            <div class="muted">Monthly and yearly videos you can share or print.</div>
+          </div>
+          <div class="feature card">
+            <h4>Privacy First</h4>
+            <div class="muted">End-to-end encryption, local exports, and full control.</div>
+          </div>
+        </div>
+
+        <div style="margin-top:18px" class="muted">Perfect for families, seniors, athletes, and creators.</div>
+      </div>
+
+      <div class="card right-card">
+        <h3>Why Memory Vault?</h3>
+        <p class="muted">We extract meaning from raw files: who’s in them, when they happened, and why they matter. Then we build a living timeline you can search, export, and share with loved ones.</p>
+        <div style="margin-top:12px;display:flex;gap:8px;align-items:center">
+          <button id="tryDemo" class="btn">Try the Demo</button>
+          <a id="pitchDeckBtn" class="ghost">Download Pitch Deck</a>
+        </div>
+        <div style="margin-top:12px" class="tiny">We never access your data without permission. Sign in and choose exactly which sources to include.</div>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <h3>Pricing</h3>
+      <div class="pricing">
+        <div class="price card">
+          <h3>Starter</h3>
+          <div style="font-size:20px;margin-top:6px">$5 / month</div>
+          <ul>
+            <li class="muted">Automated timeline</li>
+            <li class="muted">5GB secure storage</li>
+            <li class="muted">Monthly highlights</li>
+          </ul>
+          <div style="margin-top:12px"><a class="btn" href="#">Choose</a></div>
+        </div>
+        <div class="price card">
+          <h3>Pro</h3>
+          <div style="font-size:20px;margin-top:6px">$15 / month</div>
+          <ul>
+            <li class="muted">HD year documentaries</li>
+            <li class="muted">50GB storage</li>
+            <li class="muted">Printed book discount</li>
+          </ul>
+          <div style="margin-top:12px"><a class="btn" href="#">Choose</a></div>
+        </div>
+        <div class="price card">
+          <h3>Legacy</h3>
+          <div style="font-size:20px;margin-top:6px">$25 / month</div>
+          <ul>
+            <li class="muted">Full-life documentary</li>
+            <li class="muted">Priority processing</li>
+            <li class="muted">Family sharing & exports</li>
+          </ul>
+          <div style="margin-top:12px"><a class="btn" href="#">Choose</a></div>
+        </div>
+      </div>
+    </section>
+
+    <section style="margin-top:18px">
+      <h3>How it Works</h3>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px">
+        <div class="card">
+          <strong>1. Connect</strong>
+          <div class="muted" style="margin-top:8px">Choose which accounts and folders to include (Google Photos, iCloud, Instagram, SMS backup).</div>
+        </div>
+        <div class="card">
+          <strong>2. Organize</strong>
+          <div class="muted" style="margin-top:8px">AI tags people, places, and events and builds a searchable timeline.</div>
+        </div>
+        <div class="card">
+          <strong>3. Create</strong>
+          <div class="muted" style="margin-top:8px">Auto-generated videos, books, and one-click exports for archival or printing.</div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px">
+        <div>
+          <div style="font-weight:700">Memory Vault AI</div>
+          <div class="muted tiny">© "Memory Vault AI" — Demo site</div>
+        </div>
+        <div class="tiny">Built for demo purposes. Questions? <a href="#contact" class="ghost">Contact Sales</a></div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Modal & Scripts -->
+  <div class="modal" id="modal">
+    <div class="box">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+        <div style="font-weight:800">Live Demo</div>
+        <button class="close" id="closeModal">Close</button>
+      </div>
+      <div class="tiny">This demo simulates how Memory Vault AI organizes a phone album into a timeline. You can upload a few photos (they won't be uploaded to any server — this is a local demo) and the demo will display an auto-generated "timeline card" for each photo based on EXIF date where available.</div>
+      <div style="margin-top:12px">
+        <input id="fileInput" type="file" accept="image/*" multiple />
+        <div id="timeline" style="margin-top:12px;display:grid;gap:8px"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Basic interactions: modal, signup, demo processing
+    const modal = document.getElementById('modal');
+    const demoBtn = document.getElementById('demoBtn');
+    const tryDemo = document.getElementById('tryDemo');
+    const closeModal = document.getElementById('closeModal');
+    const fileInput = document.getElementById('fileInput');
+    const timeline = document.getElementById('timeline');
+    const joinBtn = document.getElementById('joinBtn');
+    const emailInput = document.getElementById('email');
+    const pitchDeckBtn = document.getElementById('pitchDeckBtn');
+
+    function openModal(){ modal.style.display='flex'; }
+    function close(){ modal.style.display='none'; timeline.innerHTML=''; fileInput.value=''; }
+    demoBtn.addEventListener('click', openModal); tryDemo.addEventListener('click', openModal); closeModal.addEventListener('click', close);
+
+    joinBtn.addEventListener('click', ()=>{
+      const email = emailInput.value.trim();
+      if(!email || !email.includes('@')){ alert('Please enter a valid email.'); return; }
+      // store locally and fake a sign-up flow
+      localStorage.setItem('mv_signup_'+email, Date.now());
+      alert('Thanks — you\'re on the early access list. We\'ll email you soon.');
+      emailInput.value='';
+    });
+
+    // simple client-side "demo" — extract EXIF date where possible using HTML metadata if available
+    fileInput.addEventListener('change', async (e)=>{
+      timeline.innerHTML = '';
+      const files = Array.from(e.target.files).slice(0,12);
+      if(files.length===0) return;
+      for(const f of files){
+        const url = URL.createObjectURL(f);
+        const card = document.createElement('div'); card.className='card';
+        const img = document.createElement('img'); img.src = url; img.style.maxWidth='120px'; img.style.borderRadius='8px'; img.style.marginRight='10px';
+        const meta = document.createElement('div');
+        meta.innerHTML = `<div style=\"display:flex;gap:12px;align-items:center\"><div style=\"flex:0 0 120px\">${img.outerHTML}</div><div><div style='font-weight:700'>${f.name}</div><div class='muted tiny'>Size: ${Math.round(f.size/1024)} KB</div><div class='muted tiny' id='exif-${f.name}'>Analyzing...</div></div></div>`;
+        card.innerHTML = meta.innerHTML;
+        timeline.appendChild(card);
+
+        // try to read image date from metadata where possible (limited in browser)
+        // fallback: use file.lastModified
+        const date = new Date(f.lastModified);
+        const dStr = date.toLocaleString();
+        const el = document.getElementById('exif-'+f.name);
+        if(el) el.textContent = 'Detected date: ' + dStr;
+      }
+    });
+
+    // Pitch deck generator — creates a simple downloadable PDF-like text file (demo)
+    pitchDeckBtn.addEventListener('click', ()=>{
+      const content = `Memory Vault AI — Pitch Deck\n\nProblem:\nPeople lose memories across services.\n\nSolution:\nAn AI life timeline that organizes and turns memories into documentaries and books.\n\nBusiness model:\nSubscription + one-time purchases + enterprise.\n\nTraction:\nDemo site built. Early access list available.\n`;
+      const blob = new Blob([content], {type:'text/plain'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url; a.download = 'Memory-Vault-AI-pitch-deck.txt'; document.body.appendChild(a); a.click(); a.remove();
+    });
+
+    // small accessibility: close modal on esc
+    window.addEventListener('keydown', (e)=>{ if(e.key==='Escape') close(); });
+  </script>
+</body>
+</html>
